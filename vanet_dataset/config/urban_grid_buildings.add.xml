@@ -1,0 +1,27 @@
+<additional>
+    <poly id="building_0" type="building" color="128,128,128" fill="1" layer="-1" shape="20.0,20.0 180.0,20.0 180.0,180.0 20.0,180.0 20.0,20.0"/>
+    <poly id="building_1" type="building" color="128,128,128" fill="1" layer="-1" shape="20.0,220.0 180.0,220.0 180.0,380.0 20.0,380.0 20.0,220.0"/>
+    <poly id="building_2" type="building" color="128,128,128" fill="1" layer="-1" shape="20.0,420.0 180.0,420.0 180.0,580.0 20.0,580.0 20.0,420.0"/>
+    <poly id="building_3" type="building" color="128,128,128" fill="1" layer="-1" shape="20.0,620.0 180.0,620.0 180.0,780.0 20.0,780.0 20.0,620.0"/>
+    <poly id="building_4" type="building" color="128,128,128" fill="1" layer="-1" shape="20.0,820.0 180.0,820.0 180.0,980.0 20.0,980.0 20.0,820.0"/>
+    <poly id="building_5" type="building" color="128,128,128" fill="1" layer="-1" shape="220.0,20.0 380.0,20.0 380.0,180.0 220.0,180.0 220.0,20.0"/>
+    <poly id="building_6" type="building" color="128,128,128" fill="1" layer="-1" shape="220.0,220.0 380.0,220.0 380.0,380.0 220.0,380.0 220.0,220.0"/>
+    <poly id="building_7" type="building" color="128,128,128" fill="1" layer="-1" shape="220.0,420.0 380.0,420.0 380.0,580.0 220.0,580.0 220.0,420.0"/>
+    <poly id="building_8" type="building" color="128,128,128" fill="1" layer="-1" shape="220.0,620.0 380.0,620.0 380.0,780.0 220.0,780.0 220.0,620.0"/>
+    <poly id="building_9" type="building" color="128,128,128" fill="1" layer="-1" shape="220.0,820.0 380.0,820.0 380.0,980.0 220.0,980.0 220.0,820.0"/>
+    <poly id="building_10" type="building" color="128,128,128" fill="1" layer="-1" shape="420.0,20.0 580.0,20.0 580.0,180.0 420.0,180.0 420.0,20.0"/>
+    <poly id="building_11" type="building" color="128,128,128" fill="1" layer="-1" shape="420.0,220.0 580.0,220.0 580.0,380.0 420.0,380.0 420.0,220.0"/>
+    <poly id="building_12" type="building" color="128,128,128" fill="1" layer="-1" shape="420.0,420.0 580.0,420.0 580.0,580.0 420.0,580.0 420.0,420.0"/>
+    <poly id="building_13" type="building" color="128,128,128" fill="1" layer="-1" shape="420.0,620.0 580.0,620.0 580.0,780.0 420.0,780.0 420.0,620.0"/>
+    <poly id="building_14" type="building" color="128,128,128" fill="1" layer="-1" shape="420.0,820.0 580.0,820.0 580.0,980.0 420.0,980.0 420.0,820.0"/>
+    <poly id="building_15" type="building" color="128,128,128" fill="1" layer="-1" shape="620.0,20.0 780.0,20.0 780.0,180.0 620.0,180.0 620.0,20.0"/>
+    <poly id="building_16" type="building" color="128,128,128" fill="1" layer="-1" shape="620.0,220.0 780.0,220.0 780.0,380.0 620.0,380.0 620.0,220.0"/>
+    <poly id="building_17" type="building" color="128,128,128" fill="1" layer="-1" shape="620.0,420.0 780.0,420.0 780.0,580.0 620.0,580.0 620.0,420.0"/>
+    <poly id="building_18" type="building" color="128,128,128" fill="1" layer="-1" shape="620.0,620.0 780.0,620.0 780.0,780.0 620.0,780.0 620.0,620.0"/>
+    <poly id="building_19" type="building" color="128,128,128" fill="1" layer="-1" shape="620.0,820.0 780.0,820.0 780.0,980.0 620.0,980.0 620.0,820.0"/>
+    <poly id="building_20" type="building" color="128,128,128" fill="1" layer="-1" shape="820.0,20.0 980.0,20.0 980.0,180.0 820.0,180.0 820.0,20.0"/>
+    <poly id="building_21" type="building" color="128,128,128" fill="1" layer="-1" shape="820.0,220.0 980.0,220.0 980.0,380.0 820.0,380.0 820.0,220.0"/>
+    <poly id="building_22" type="building" color="128,128,128" fill="1" layer="-1" shape="820.0,420.0 980.0,420.0 980.0,580.0 820.0,580.0 820.0,420.0"/>
+    <poly id="building_23" type="building" color="128,128,128" fill="1" layer="-1" shape="820.0,620.0 980.0,620.0 980.0,780.0 820.0,780.0 820.0,620.0"/>
+    <poly id="building_24" type="building" color="128,128,128" fill="1" layer="-1" shape="820.0,820.0 980.0,820.0 980.0,980.0 820.0,980.0 820.0,820.0"/>
+</additional>

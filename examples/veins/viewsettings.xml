@@ -1,0 +1,9 @@
+<viewsettings>
+    <scheme name="standard">
+        <vehicles vehicleSizeExaggeration="10.0" vehicleColor="yellow" showBlinker="true"/>
+        <junctions drawLinkTLIndex="true"/>
+    </scheme>
+    <viewport zoom="150" x="500" y="500"/>
+    <delay value="50"/>
+</viewsettings>
+

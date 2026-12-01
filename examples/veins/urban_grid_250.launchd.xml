@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<launch>
+    <copy file="urban_grid.net.xml" />
+    <copy file="urban_grid_routes.rou.xml" />
+    <copy file="urban_grid_buildings.add.xml" />
+    <copy file="vtypes.add.xml" />
+    <copy file="urban_grid_250.sumo.cfg" type="config" />
+</launch>
