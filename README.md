@@ -8,6 +8,7 @@
   - Prarthana T Raj (`1NT23AI035`)
   - Jaya Sree S (`1NT23AI051`)
   - Sri Valli S V (`1NT23AI053`)
+- Phase-1 proof-of-concept repository: https://github.com/srivallisv/vanet-sybil-detection
 - **Guide:** Mr. Sunil Kumar V, Assistant Professor, Dept. of AIML, NMIT Bengaluru
 - **Headline Results:**
   - **CNN-LSTM Test Set:** Accuracy **86.09%**, F1-Score **86.93%**, ROC-AUC **0.936** (final decision threshold **0.27**)
