@@ -78,7 +78,7 @@ class UnusedPortLock:
     def __enter__(self):
         self.acquire()
 
-    def __exit__(self):
+    def __exit__(self, exc_type, exc_val, exc_tb):
         self.release()
 
     def acquire(self):
@@ -126,21 +126,21 @@ def forward_connection(client_socket, server_socket, process):
         if client_socket in r:
             try:
                 data = client_socket.recv(65535)
-                if not data:
+                if data:
+                    server_socket.send(data)
+                else:
                     do_exit = True
             except:
                 do_exit = True
-            finally:
-                server_socket.send(data)
         if server_socket in r:
             try:
                 data = server_socket.recv(65535)
-                if not data:
+                if data:
+                    client_socket.send(data)
+                else:
                     do_exit = True
             except:
                 do_exit = True
-            finally:
-                client_socket.send(data)
 
     logging.debug("Done with proxy mode")
 
@@ -181,7 +181,7 @@ def parse_launch_configuration(launch_xml_string):
     return (basedir, copy_nodes, seed)
 
 
-def run_sumo(runpath, sumo_command, shlex, config_file_name, remote_port, seed, client_socket, unused_port_lock, keep_temp):
+def run_sumo(runpath, sumo_command, shlex, config_file_name, remote_port, seed, client_socket, keep_temp):
     """
     Actually run SUMO.
     """
@@ -222,7 +222,6 @@ def run_sumo(runpath, sumo_command, shlex, config_file_name, remote_port, seed, 
                 time.sleep(tries * 0.25)
                 tries += 1
 
-        unused_port_lock.release()
         forward_connection(client_socket, sumo_socket, sumo)
 
         client_socket.close()
@@ -353,6 +352,8 @@ def copy_and_modify_files(basedir, copy_nodes, runpath, remote_port, seed):
         # By now we need a destination name and contents
         if copy_node.hasAttribute("name"):
             file_dst_name = copy_node.getAttribute("name")
+        elif copy_node.hasAttribute("rename"):
+            file_dst_name = copy_node.getAttribute("rename")
         elif file_src_name:
             file_dst_name = file_src_name
         else:
@@ -401,25 +402,23 @@ def handle_launch_configuration(sumo_command, shlex, launch_xml_string, client_s
     logging.debug("Temporary dir is %s" % runpath)
 
     result_xml = None
-    unused_port_lock = UnusedPortLock()
     try:    
         # parse launch configuration 
         (basedir, copy_nodes, seed) = parse_launch_configuration(launch_xml_string)
 
         # find remote_port
         logging.debug("Finding free port number...")
-        unused_port_lock.__enter__()
-        remote_port = find_unused_port()
+        with UnusedPortLock():
+            remote_port = find_unused_port()
         logging.debug("...found port %d" % remote_port)
 
         # copy (and modify) files
         config_file_name = copy_and_modify_files(basedir, copy_nodes, runpath, remote_port, seed)
         
         # run SUMO
-        result_xml = run_sumo(runpath, sumo_command, shlex, config_file_name, remote_port, seed, client_socket, unused_port_lock, keep_temp)
+        result_xml = run_sumo(runpath, sumo_command, shlex, config_file_name, remote_port, seed, client_socket, keep_temp)
 
     finally:
-        unused_port_lock.__exit__()
 
         # clean up
         if not keep_temp:

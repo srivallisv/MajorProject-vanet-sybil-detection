@@ -23,14 +23,16 @@
 import org.car2x.veins.nodes.RSU;
 import org.car2x.veins.nodes.Scenario;
 import org.car2x.veins.nodes.TrafficLight;
+import org.car2x.veins.nodes.FogNode;
 
 network RSUExampleScenario extends Scenario
 {
     submodules:
-        rsu[1]: RSU {
-            @display("p=150,140;i=veins/sign/yellowdiamond;is=vs");
+        rsu[3]: RSU {
+            @display("i=veins/sign/yellowdiamond;is=vs");
         }
 
-        tls[0]: TrafficLight {
+        fogNode: FogNode {
+            @display("p=450,50;i=device/server");
         }
 }

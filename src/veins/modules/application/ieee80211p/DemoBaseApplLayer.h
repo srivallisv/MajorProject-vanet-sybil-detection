@@ -1,28 +1,11 @@
-//
-// Copyright (C) 2016 David Eckhoff <eckhoff@cs.fau.de>
-//
-// Documentation for these modules is at http://veins.car2x.org/
-//
-// SPDX-License-Identifier: GPL-2.0-or-later
-//
-// This program is free software; you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation; either version 2 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-//
-
 #pragma once
 
 #include <map>
+#include <deque>
+#include <vector>
+#include <random>
+#include <fstream>
+#include <mutex>
 
 #include "veins/base/modules/BaseApplLayer.h"
 #include "veins/modules/utility/Consts80211p.h"
@@ -33,153 +16,178 @@
 #include "veins/modules/mac/ieee80211p/DemoBaseApplLayerToMac1609_4Interface.h"
 #include "veins/modules/mobility/traci/TraCIMobility.h"
 #include "veins/modules/mobility/traci/TraCICommandInterface.h"
+#include "veins/modules/application/ieee80211p/CertificateAuthority.h"
+#include "veins/modules/application/ieee80211p/SybilRegistry.h"
+#include "veins/base/utils/FindModule.h"
 
 namespace veins {
 
-using veins::AnnotationManager;
-using veins::AnnotationManagerAccess;
-using veins::TraCICommandInterface;
-using veins::TraCIMobility;
-using veins::TraCIMobilityAccess;
+class VdfMessage;
 
-/**
- * @brief
- * Demo application layer base class.
- *
- * @author David Eckhoff
- *
- * @ingroup applLayer
- *
- * @see DemoBaseApplLayer
- * @see Mac1609_4
- * @see PhyLayer80211p
- * @see Decider80211p
- */
 class VEINS_API DemoBaseApplLayer : public BaseApplLayer {
-
 public:
     ~DemoBaseApplLayer() override;
     void initialize(int stage) override;
     void finish() override;
+    LAddress::L2Type getMyId() const { return myId; }
 
     void receiveSignal(cComponent* source, simsignal_t signalID, cObject* obj, cObject* details) override;
+    void handleMessage(cMessage* msg) override;
 
     enum DemoApplMessageKinds {
         SEND_BEACON_EVT,
-        SEND_WSA_EVT
+        SEND_WSA_EVT,
+        SEND_ROTATION_EVT,
+        CPU_PROCESS_EVT,
+        GT_LOG_EVT
     };
 
 protected:
-    /** @brief handle messages from below and calls the onWSM, onBSM, and onWSA functions accordingly */
     void handleLowerMsg(cMessage* msg) override;
-
-    /** @brief handle self messages */
     void handleSelfMsg(cMessage* msg) override;
 
-    /** @brief sets all the necessary fields in the WSM, BSM, or WSA. */
     virtual void populateWSM(BaseFrame1609_4* wsm, LAddress::L2Type rcvId = LAddress::L2BROADCAST(), int serial = 0);
+    virtual void onWSM(BaseFrame1609_4* wsm) {}
+    virtual void onBSM(DemoSafetyMessage* bsm) {}
+    virtual void onWSA(DemoServiceAdvertisment* wsa) {}
 
-    /** @brief this function is called upon receiving a BaseFrame1609_4 */
-    virtual void onWSM(BaseFrame1609_4* wsm){};
-
-    /** @brief this function is called upon receiving a DemoSafetyMessage, also referred to as a beacon  */
-    virtual void onBSM(DemoSafetyMessage* bsm){};
-
-    /** @brief this function is called upon receiving a DemoServiceAdvertisement */
-    virtual void onWSA(DemoServiceAdvertisment* wsa){};
-
-    /** @brief this function is called every time the vehicle receives a position update signal */
     virtual void handlePositionUpdate(cObject* obj);
-
-    /** @brief this function is called every time the vehicle parks or starts moving again */
     virtual void handleParkingUpdate(cObject* obj);
-
-    /** @brief This will start the periodic advertising of the new service on the CCH
-     *
-     *  @param channel the channel on which the service is provided
-     *  @param serviceId a service ID to be used with the service
-     *  @param serviceDescription a literal description of the service
-     */
-    virtual void startService(Channel channel, int serviceId, std::string serviceDescription);
-
-    /** @brief stopping the service and advertising for it */
-    virtual void stopService();
-
-    /** @brief compute a point in time that is guaranteed to be in the correct channel interval plus a random offset
-     *
-     * @param interval the interval length of the periodic message
-     * @param chantype the type of channel, either type_CCH or type_SCH
-     */
-    virtual simtime_t computeAsynchronousSendingTime(simtime_t interval, ChannelType chantype);
-
-    /**
-     * @brief overloaded for error handling and stats recording purposes
-     *
-     * @param msg the message to be sent. Must be a WSM/BSM/WSA
-     */
+    virtual void updateCurrentPosition();
+    void safeCancelAndDelete(cMessage*& msg);
+    virtual void handleVdfMessage(cMessage* msg);
     virtual void sendDown(cMessage* msg);
 
-    /**
-     * @brief overloaded for error handling and stats recording purposes
-     *
-     * @param msg the message to be sent. Must be a WSM/BSM/WSA
-     * @param delay the delay for the message
-     */
-    virtual void sendDelayedDown(cMessage* msg, simtime_t delay);
+    virtual void startService(Channel channel, int serviceId, std::string serviceDescription);
+    virtual void stopService();
+    virtual simtime_t computeAsynchronousSendingTime(simtime_t interval, ChannelType chantype);
 
-    /**
-     * @brief helper function for error handling and stats recording purposes
-     *
-     * @param msg the message to be checked and tracked
-     */
-    virtual void checkAndTrackPacket(cMessage* msg);
+    virtual void registerWithCA();
+    virtual void rotatePseudonym();
 
-protected:
-    /* pointers ill be set when used with TraCIMobility */
-    TraCIMobility* mobility;
-    TraCICommandInterface* traci;
-    TraCICommandInterface::Vehicle* traciVehicle;
+    // VDF and CPU processor-sharing methods
+    virtual void handleVdfChallenge(VdfMessage* challenge);
+    virtual void stepCpuQueue();
 
-    AnnotationManager* annotations;
-    DemoBaseApplLayerToMac1609_4Interface* mac;
+    // TraCI & Mobility pointers
+    TraCIMobility* mobility = nullptr;
+    TraCICommandInterface* traci = nullptr;
+    TraCICommandInterface::Vehicle* traciVehicle = nullptr;
+    DemoBaseApplLayerToMac1609_4Interface* mac = nullptr;
 
-    /* support for parking currently only works with TraCI */
-    bool isParked;
+    bool isParked = false;
+    bool isRsu = false;
 
-    /* BSM (beacon) settings */
-    uint32_t beaconLengthBits;
-    uint32_t beaconUserPriority;
-    simtime_t beaconInterval;
-    bool sendBeacons;
+    uint32_t beaconLengthBits = 256;
+    uint32_t beaconUserPriority = 7;
+    simtime_t beaconInterval = 0.1; // 10 Hz
+    bool sendBeacons = true;
 
-    /* WSM (data) settings */
-    uint32_t dataLengthBits;
-    uint32_t dataUserPriority;
-    bool dataOnSch;
+    uint32_t receivedBSMs = 0;
+    uint32_t receivedWSAs = 0;
+    uint32_t receivedWSMs = 0;
+    uint32_t generatedBSMs = 0;
+    uint32_t generatedWSAs = 0;
+    uint32_t generatedWSMs = 0;
 
-    /* WSA settings */
-    int currentOfferedServiceId;
-    std::string currentServiceDescription;
-    Channel currentServiceChannel;
-    simtime_t wsaInterval;
+    uint32_t dataLengthBits = 0;
+    uint32_t dataUserPriority = 5;
+    bool dataOnSch = false;
 
-    /* state of the vehicle */
+    int currentOfferedServiceId = -1;
+    std::string currentServiceDescription = "";
+    Channel currentServiceChannel = Channel::cch;
+    simtime_t wsaInterval = 1.0;
+
     Coord curPosition;
     Coord curSpeed;
     LAddress::L2Type myId = 0;
-    int mySCH;
+    int64_t globalUid = 0;
+    int runId = 0;
+    int density = 100;
 
-    /* stats */
-    uint32_t generatedWSMs;
-    uint32_t generatedWSAs;
-    uint32_t generatedBSMs;
-    uint32_t receivedWSMs;
-    uint32_t receivedWSAs;
-    uint32_t receivedBSMs;
+    // Security & CA identities
+    VeinsCertificate certificate;
+    std::string privateKeyPem;
+    std::vector<unsigned char> decryptedSessionKey;
+    std::string activePseudonym;
+    int currentPseudonymIndex = 0;
+    double insertionTime = 0.0;
+    bool inSilentPeriod = false;
+    double silentPeriodEndTime = 0.0;
+    double nextRotationTime = 0.0;
 
-    /* messages for periodic events such as beacon and WSA transmissions */
-    cMessage* sendBeaconEvt;
-    cMessage* sendWSAEvt;
+    // Message counter map per pseudonym (0-127)
+    std::map<std::string, uint8_t> msgCounters;
+
+    // Trajectory buffer for ghost position tracking
+    struct TrajectoryPoint {
+        double timestamp;
+        double trueX;
+        double trueY;
+        double speed;
+        double heading;
+        int laneIndex;
+        std::string edgeId;
+        std::string laneId;
+        bool isInternal;
+    };
+    std::deque<TrajectoryPoint> trajectoryBuffer;
+    std::string lastNormalEdgeId;
+    int lastNormalLaneIdx = 0;
+    double lastNormalHeading = 0.0;
+    double lastNormalSpeed = 0.0;
+
+    // Sensor error model (AR(1) GPS noise)
+    double gpsErrX = 0.0;
+    double gpsErrY = 0.0;
+    double transientSpikeX = 0.0;
+    double transientSpikeY = 0.0;
+    std::mt19937_64 prng;
+
+    // Attacker profile and state
+    SybilProfile profile;
+    std::vector<double> ghostDelays;
+    struct GhostSensorState {
+        double gpsErrX = 0.0;
+        double gpsErrY = 0.0;
+    };
+    std::vector<GhostSensorState> ghostSensors;
+    double nextJumpCheckTime = 0.0;
+    double lastGtSec = -1.0;
+    double lastBeaconSentTime = -1.0;
+    bool hasSentBeaconsSinceLastGt = false;
+
+    // CPU processor-sharing model
+    struct CpuTask {
+        int T;
+        double initialWork;   // nominal required work in seconds
+        double remainingWork; // in seconds
+        double startTime;
+        std::string pseudonym;
+        long nonce;
+        double ts;
+        int rsuId;
+        std::string challengeX;
+        std::string nHex;
+        bool isEventPuzzle = false;
+    };
+    std::vector<CpuTask> cpuTasks;
+    double lastCpuUpdateTime = 0.0;
+
+    cMessage* sendBeaconEvt = nullptr;
+    cMessage* sendWSAEvt = nullptr;
+    cMessage* cpuProcessEvt = nullptr;
+    cMessage* rotationEvt = nullptr;
+    cMessage* gtEvt = nullptr;
+
+    // Ground truth file logging
+    static std::ofstream gtLogFile;
+    static std::mutex gtLogMutex;
+    static bool gtHeaderWritten;
+
+    virtual void sendSingleBeacon(const std::string& pseudo, const Coord& pos, const Coord& speed, double heading, int laneIdx, const std::string& edgeId, const std::string& laneId);
+    virtual void logGroundTruth(double now);
 };
 
 } // namespace veins

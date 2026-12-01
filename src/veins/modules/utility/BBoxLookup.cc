@@ -57,6 +57,15 @@ Ray makeRay(const Point& sender, const Point& receiver)
     ray.origin = sender;
     ray.destination = receiver;
     ray.length = std::sqrt(dir_x * dir_x + dir_y * dir_y);
+    if (ray.length < 1e-6) {
+        ray.direction.x = 0.0;
+        ray.direction.y = 0.0;
+        ray.invDirection.x = 1e9;
+        ray.invDirection.y = 1e9;
+        ray.sign.x = 0;
+        ray.sign.y = 0;
+        return ray;
+    }
     ray.direction.x = dir_x / ray.length;
     ray.direction.y = dir_y / ray.length;
     ray.invDirection.x = 1.0 / ray.direction.x;

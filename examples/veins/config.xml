@@ -41,6 +41,9 @@
                 <type id="building" db-per-cut="9" db-per-meter="0.4" />
             </obstacles>
         </AnalogueModel>
+        <AnalogueModel type="NakagamiFading">
+            <parameter name="constM" type="bool" value="false"/>
+        </AnalogueModel>
     </AnalogueModels>
     <Decider type="Decider80211p">
         <!-- The center frequency on which the phy listens-->

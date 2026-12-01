@@ -33,4 +33,12 @@ packet BaseFrame1609_4 {
     int psid = 0;
     //Recipient of frame (-1 for any)
     LAddress::L2Type recipientAddress = -1;
+    // Sender of frame
+    LAddress::L2Type senderAddress = -1;
+    // Active pseudonym of the sender
+    string pseudonym;
+    // Hex-encoded encrypted message payload
+    string encryptedPayload;
+    // Flag indicating if this message payload is encrypted
+    bool isEncrypted = false;
 }

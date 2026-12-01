@@ -33,6 +33,7 @@ ifneq (,$(findstring win32,$(PLATFORM)))
   # to the omnetpp system libraries by default (as of OMNeT++ 5.1)
   #
   LDFLAGS += -lws2_32
+  LDFLAGS += -lcrypto
   DEFINES += -DVEINS_EXPORT
   ENABLE_AUTO_IMPORT=-Wl,--enable-auto-import
   LDFLAGS := $(filter-out $(ENABLE_AUTO_IMPORT), $(LDFLAGS))

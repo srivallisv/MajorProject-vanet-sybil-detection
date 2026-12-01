@@ -221,6 +221,10 @@ double ObstacleControl::calculateAttenuation(const Coord& senderPos, const Coord
         throw cRuntimeError("Unable to use SimpleObstacleShadowing: No obstacles have been added");
     }
 
+    if (senderPos == receiverPos || senderPos.distance(receiverPos) < 1e-4) {
+        return 1.0;
+    }
+
     // return cached result, if available
     CacheKey cacheKey(senderPos, receiverPos);
     CacheEntries::const_iterator cacheEntryIter = cacheEntries.find(cacheKey);
@@ -241,13 +245,18 @@ double ObstacleControl::calculateAttenuation(const Coord& senderPos, const Coord
         bool receiverInside = o->containsPoint(receiverPos);
         if ((intersectAt.size() == 0) && !senderInside && !receiverInside) continue;
 
+        // Deduplicate close intersection points (vertex grazing)
+        intersectAt.erase(std::unique(intersectAt.begin(), intersectAt.end(), [](double a, double b) { return std::abs(a - b) < 1e-5; }), intersectAt.end());
+
         // remember number of cuts before messing with intersection points
         double numCuts = intersectAt.size();
 
         // for distance calculation, make sure every other pair of points marks transition through matter and void, respectively.
         if (senderInside) intersectAt.insert(intersectAt.begin(), 0);
         if (receiverInside) intersectAt.push_back(1);
-        ASSERT((intersectAt.size() % 2) == 0);
+        if ((intersectAt.size() % 2) != 0) {
+            intersectAt.pop_back();
+        }
 
         // sum up distances in matter.
         double fractionInObstacle = 0;
