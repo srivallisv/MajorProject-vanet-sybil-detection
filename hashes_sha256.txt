@@ -1,0 +1,137 @@
+﻿
+
+Algorithm : SHA256
+Hash      : 81859D1E78211E4F45FB15D997B6AB644945DE8101756C9E1706872808E3D098
+Path      : C:\vanet sybil detection\balanced_dataset_80k\vanet_dataset_80k.csv
+
+Algorithm : SHA256
+Hash      : 0B5878BE34068A715DFBC7AC88821C985E22A1F0EF3BFA07D72E4142282E28F5
+Path      : C:\vanet sybil detection\balanced_dataset_80k\vanet_dataset_80k_sidecar.csv
+
+Algorithm : SHA256
+Hash      : 64D736CB3C89B35295523174C1D27AA52FAAD8E9066770E48CB2EE546C634E0B
+Path      : C:\vanet sybil detection\balanced_dataset_80k\seed_summary.csv
+
+Algorithm : SHA256
+Hash      : EC266926FB366EBD4E3453E611061825AB7E0DD6965963DA7CBD47A6FDA7A04E
+Path      : C:\vanet sybil detection\cnn_lstm_model.keras
+
+Algorithm : SHA256
+Hash      : 780106E659D6BBBD37E2CF110173C2CE2805558315B20CEBA47BAFB67A2EDFBF
+Path      : C:\vanet sybil detection\dqn_routing_model.keras
+
+Algorithm : SHA256
+Hash      : 78908E9CE10ED6F33DEDD89F4D58072D062406BF35F4CA323745D76A946BF187
+Path      : C:\vanet sybil detection\scaler.joblib
+
+Algorithm : SHA256
+Hash      : 79FCAADFEC13533FCD96F14386BD9E5E566A28DE3CB05A073A1D603E891D6E87
+Path      : C:\vanet sybil detection\test_predictions.csv
+
+Algorithm : SHA256
+Hash      : 70C76FE977D83BFB4CE16A109ACBAF35C85A53E0B3C7945B424A351B1CBD73C0
+Path      : C:\vanet sybil detection\unseen_predictions.csv
+
+Algorithm : SHA256
+Hash      : 2BD952B4581363387B9AED4F99B084F6553293773D25AA8DA23A6F7C7D5A668B
+Path      : C:\vanet sybil detection\unseen_holdout_seed_counts.csv
+
+Algorithm : SHA256
+Hash      : EA22B6E1C54185D25B2701D30F26EC08ECBF2A706CAD4ED3D553E03D283A5EBF
+Path      : C:\vanet sybil detection\blacklist_table.csv
+
+Algorithm : SHA256
+Hash      : 7DF705C3D433E0D3CBC1D65EFBA792E70F4F78C560923B4DBA837E1ADF6478D5
+Path      : C:\vanet sybil detection\trust_scores.csv
+
+Algorithm : SHA256
+Hash      : 0D8C2A0C70EADC70D62CD10390F232B2D44FB309301EB48723C1630A8073E3DF
+Path      : C:\vanet sybil detection\dqn_routing_eval.csv
+
+Algorithm : SHA256
+Hash      : 85F83735E277193E92B287D5E2158A1C39B0E402844C979FD5CDE7535005832C
+Path      : C:\vanet sybil detection\dqn_training_history.csv
+
+Algorithm : SHA256
+Hash      : 7705A1C53B58ECD729F8ABD5B8B6B7066A77C5295402A37146E42E00CFD78ADB
+Path      : C:\vanet sybil detection\test_vehicles_full_rows_predictions.csv
+
+Algorithm : SHA256
+Hash      : B1E7956E03A18463F5D6B95803A34DE15A51AF17A93DC145C16F04104EA6011B
+Path      : C:\vanet sybil detection\RESULTS_FINAL.md
+
+Algorithm : SHA256
+Hash      : 35C5D1E4E820B827AF69A6F263C291037A063C2D3FA24A6BD4599AC3436A0932
+Path      : C:\vanet sybil detection\training_results.md
+
+Algorithm : SHA256
+Hash      : 3AE06918D4FEAB9B3EAA8BF2DC541F49677F231B9ADFE8F8FE8370093B5AFEA0
+Path      : C:\vanet sybil detection\dqn_routing_results.md
+
+Algorithm : SHA256
+Hash      : A969B7D5E151C2A29E41F4CAD767430D76543A7481A2DCAD38792FA9F1473F4C
+Path      : C:\vanet sybil detection\unseen_holdout_results.md
+
+Algorithm : SHA256
+Hash      : C4B4342641AE1256B85682B640CF9BCE2EDDC3AED5313818E21624C18E949EAB
+Path      : C:\vanet sybil detection\test_vehicles_full_rows_results.md
+
+Algorithm : SHA256
+Hash      : 5AFB2B6300F33D04C2F5D0D1BF7FB5FDD45B8E0F51F22EB7BB378C3BC227BA62
+Path      : C:\vanet sybil detection\deviations.md
+
+Algorithm : SHA256
+Hash      : CDE3BAC66F1AE9E1948B70C7367F5B297913A2491D7CFC62A41FB7FD437D2B50
+Path      : C:\vanet sybil detection\train_cnn_lstm.py
+
+Algorithm : SHA256
+Hash      : E95EE1A356C00146E142627C08537F0B9E994081A88BFD38C80660D697674ABC
+Path      : C:\vanet sybil detection\vanet_routing_env.py
+
+Algorithm : SHA256
+Hash      : AF4BEA3A6EA4CAF5BE4D6DA2778076DC02C2C8011146AC447908B1039BB36C2E
+Path      : C:\vanet sybil detection\train_dqn_routing.py
+
+Algorithm : SHA256
+Hash      : 8C4D507BEEAB1A78013D2BA4B23E14784BF47D5D05F2627DE9E941D0BE401534
+Path      : C:\vanet sybil detection\run_final_evaluations.py
+
+Algorithm : SHA256
+Hash      : 03F50689EB607FB2F2708C5E622AAE6C2D81D2725F78A2067AAD39D8961346BD
+Path      : C:\vanet sybil detection\run_unseen_natural_holdout.py
+
+Algorithm : SHA256
+Hash      : A187815B9D7BFD3B31E84177691522627E9290A354955B617A5B40ABC1FA8EB5
+Path      : C:\vanet sybil detection\test_vehicles_full_rows_eval.py
+
+Algorithm : SHA256
+Hash      : DBF2C78C849C468BCE3B15FEB637EC37D25E1B5391C9731A3EBAB49D27F0522F
+Path      : C:\vanet sybil detection\test_pipeline_end_to_end.py
+
+Algorithm : SHA256
+Hash      : 8871393282FE8DC41381B3E4AD79E9A45BA965EB474FC6D1CC3011DA7E4D1877
+Path      : C:\vanet sybil detection\vanet_dataset\scripts\build_balanced_dataset.py
+
+Algorithm : SHA256
+Hash      : 36E2F90B458857976F824EE8AAFD94EA57AD1CC2DC193864538EE05442079B2B
+Path      : C:\vanet sybil detection\vanet_dataset\scripts\verify_selection.py
+
+Algorithm : SHA256
+Hash      : AC2D965C73A0633FC2AF61EDFE3160FDD2559492C983C49E81C73BADD1652948
+Path      : C:\vanet sybil detection\vanet_dataset\config\seed_registry.csv
+
+Algorithm : SHA256
+Hash      : 4DD5E3B42F31FB53BFF56D36FD442BE0155817192F0F72CD5B2E477BD2CBCA9B
+Path      : C:\vanet sybil detection\operating_point_sensitivity.csv
+
+Algorithm : SHA256
+Hash      : BD905CFC964D0558957FF0E2B7FBA16C58BF0083108851866CF8286821AE1B0F
+Path      : C:\vanet sybil detection\operating_point_sensitivity.md
+
+Algorithm : SHA256
+Hash      : 90ED265CE5AF29E9344ABB630D361CABCF83F1DA875F425B40C235B292CEC652
+Path      : C:\vanet sybil detection\DEMO_COMMANDS.md
+
+
+
+

@@ -81,3 +81,62 @@ subprojects/veins_testsims/sim/**/.qtenvrc
 subprojects/veins_testsims/sim/**/.cmdenv-log
 subprojects/veins_testsims/sim/**/valgrind.out
 subprojects/veins_testsims/opp_tests/**/work
+
+# === VANET Sybil Detection Project Exclusions ===
+
+# Build outputs
+out/
+*.o
+*.o.d
+*.dll
+*.dll.a
+*.def
+*.exe
+*.lib
+.last-copts
+src/libveins*.dll
+src/*.dll.a
+src/*.def
+
+# Large raw simulation data & backups
+vanet_dataset/raw_logs/
+vanet_dataset/runs/
+scratch/
+repro_check/
+examples/veins/results/
+examples/veins/raw_logs/
+examples/veins/raw_logs_run0_rep/
+examples/veins/*.log
+balanced_dataset_80k_OLD_random_rows/
+results/*.vec
+results/*.sca
+results/*.vci
+
+# Big archives (keep hashes_sha256.txt)
+*.zip
+
+# Big prediction files
+unseen_predictions.csv
+
+# Intermediate checkpoints, demo outputs, and root CA registry copies
+checkpoint_*.keras
+demo_out/
+/ca_registry*.csv
+
+# Python and IDE files
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.settings/
+
+# OS files
+Thumbs.db
+desktop.ini
+
+# Secrets / credentials
+.env
+*.pem
+*.key
+credentials*
+
