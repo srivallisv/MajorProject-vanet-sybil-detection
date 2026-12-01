@@ -1,0 +1,41 @@
+================================================================================
+STAGE 1 RUNS (Seeds 0-11) | Executed 2026-11-05
+================================================================================
+seed= 0 | start=2026-11-05T17:47:31+00:00 | end=2026-11-05T17:54:17+00:00 | wall=240.33s | rows=7243 | val=PASS (0 dropped) | atk(decl/real)=0.20/0.18 | m(decl/real)=3/2.48 | beta=(3.0,2.0) | intensity(real)=0.633
+seed= 1 | start=2026-11-05T17:57:38.222688+00:00 | end=2026-11-05T18:02:11.069294+00:00 | wall=272.85s | rows=7020 | val=PASS (0 dropped) | atk(decl/real)=0.20/0.17 | m(decl/real)=3/2.35 | beta=(1.5,3.0) | intensity(real)=0.348
+seed= 2 | start=2026-11-05T17:57:38.222688+00:00 | end=2026-11-05T18:02:37.404338+00:00 | wall=299.18s | rows=8367 | val=PASS (0 dropped) | atk(decl/real)=0.25/0.24 | m(decl/real)=4/2.71 | beta=(1.5,3.0) | intensity(real)=0.306
+seed= 3 | start=2026-11-05T18:02:21.136830+00:00 | end=2026-11-05T18:07:10.425070+00:00 | wall=289.29s | rows=7128 | val=PASS (0 dropped) | atk(decl/real)=0.15/0.15 | m(decl/real)=3/2.42 | beta=(1.5,3.0) | intensity(real)=0.362
+seed= 4 | start=2026-11-05T18:02:45.101857+00:00 | end=2026-11-05T18:08:53.112671+00:00 | wall=368.01s | rows=9144 | val=PASS (0 dropped) | atk(decl/real)=0.30/0.26 | m(decl/real)=5/3.17 | beta=(3.0,2.0) | intensity(real)=0.583
+seed= 5 | start=2026-11-05T18:07:18.352994+00:00 | end=2026-11-05T18:14:24.187794+00:00 | wall=425.84s | rows=6809 | val=PASS (0 dropped) | atk(decl/real)=0.15/0.14 | m(decl/real)=4/2.71 | beta=(3.0,2.0) | intensity(real)=0.631
+seed= 6 | start=2026-11-05T18:09:00.148498+00:00 | end=2026-11-05T18:31:39.307907+00:00 | wall=1359.16s | rows=15993 | val=PASS (0 dropped) | atk(decl/real)=0.15/0.15 | m(decl/real)=4/2.67 | beta=(1.5,3.0) | intensity(real)=0.326
+seed= 7 | start=2026-11-05T18:14:29.258367+00:00 | end=2026-11-05T18:33:11.827594+00:00 | wall=1122.57s | rows=16718 | val=PASS (0 dropped) | atk(decl/real)=0.20/0.18 | m(decl/real)=3/2.45 | beta=(3.0,2.0) | intensity(real)=0.621
+seed= 8 | start=2026-11-05T18:31:45.221103+00:00 | end=2026-11-05T18:38:09.551967+00:00 | wall=444.60s | rows=14537 | val=PASS (0 dropped) | atk(decl/real)=0.10/0.09 | m(decl/real)=5/2.90 | beta=(1.5,4.0) | intensity(real)=0.294
+seed= 9 | start=2026-11-05T18:33:16.668266+00:00 | end=2026-11-05T18:39:26.965040+00:00 | wall=370.30s | rows=13674 | val=PASS (0 dropped) | atk(decl/real)=0.10/0.08 | m(decl/real)=4/2.35 | beta=(3.0,2.0) | intensity(real)=0.534
+seed=10 | start=2026-11-05T18:38:14.511107+00:00 | end=2026-11-05T18:44:56.777973+00:00 | wall=194.37s | rows=15953 | val=PASS (0 dropped) | atk(decl/real)=0.15/0.13 | m(decl/real)=4/2.75 | beta=(3.0,2.0) | intensity(real)=0.539
+seed=11 | start=2026-11-05T18:39:31.689275+00:00 | end=2026-11-05T18:47:18.033521+00:00 | wall=466.34s | rows=19215 | val=PASS (0 dropped) | atk(decl/real)=0.25/0.23 | m(decl/real)=5/2.88 | beta=(3.0,2.0) | intensity(real)=0.570
+
+================================================================================
+CAMPAIGN LAUNCH (Seeds 12-31) | UTC: 2026-11-06T15:56:17.027409+00:00
+Power: BatteryStatus=2 (2=AC) | Plan: Power Scheme GUID: 295b8439-d5ec-4f09-827b-9b7bd56baeed  (High performance)
+Execution Order (2 workers): [12, 17, 22, 27, 13, 18, 23, 28, 14, 19, 24, 29, 15, 20, 25, 30, 16, 21, 26, 31]
+================================================================================
+seed=12 | start=2026-11-06T15:56:17.032929+00:00 | end=2026-11-06T16:10:55.508015+00:00 | wall=878.48s | rows=24029 | val=PASS (0 dropped) | atk(decl/real)=0.15/0.15 | m(decl/real)=4/2.70 | beta=(1.5,4.0) | intensity(real)=0.259
+seed=17 | start=2026-11-06T15:56:17.032929+00:00 | end=2026-11-06T16:24:14.866112+00:00 | wall=1677.83s | rows=37156 | val=PASS (0 dropped) | atk(decl/real)=0.30/0.27 | m(decl/real)=3/2.45 | beta=(1.5,4.0) | intensity(real)=0.260
+seed=22 | start=2026-11-06T16:10:55.509020+00:00 | end=2026-11-06T16:46:52.202607+00:00 | wall=2156.69s | rows=48407 | val=PASS (0 dropped) | atk(decl/real)=0.25/0.24 | m(decl/real)=5/2.95 | beta=(1.5,4.0) | intensity(real)=0.277
+seed=13 | start=2026-11-06T16:46:52.203607+00:00 | end=2026-11-06T17:11:39.220657+00:00 | wall=1487.02s | rows=26857 | val=PASS (0 dropped) | atk(decl/real)=0.25/0.24 | m(decl/real)=4/2.63 | beta=(1.5,4.0) | intensity(real)=0.283
+seed=27 | start=2026-11-06T16:24:14.867112+00:00 | end=2026-11-06T17:35:19.180102+00:00 | wall=4264.31s | rows=60161 | val=PASS (0 dropped) | atk(decl/real)=0.30/0.28 | m(decl/real)=5/2.89 | beta=(1.5,3.0) | intensity(real)=0.326
+seed=18 | start=2026-11-06T17:11:39.220657+00:00 | end=2026-11-06T17:40:23.541888+00:00 | wall=1724.32s | rows=32872 | val=PASS (0 dropped) | atk(decl/real)=0.20/0.18 | m(decl/real)=3/2.41 | beta=(1.5,4.0) | intensity(real)=0.284
+seed=23 | start=2026-11-06T17:35:19.183034+00:00 | end=2026-11-06T18:26:20.806134+00:00 | wall=3061.62s | rows=51329 | val=PASS (0 dropped) | atk(decl/real)=0.30/0.27 | m(decl/real)=5/2.99 | beta=(3.0,2.0) | intensity(real)=0.606
+seed=14 | start=2026-11-06T18:26:20.809144+00:00 | end=2026-11-06T18:39:56.945165+00:00 | wall=816.14s | rows=21605 | val=PASS (0 dropped) | atk(decl/real)=0.10/0.10 | m(decl/real)=3/2.41 | beta=(1.5,4.0) | intensity(real)=0.245
+seed=28 | start=2026-11-06T17:40:23.542911+00:00 | end=2026-11-06T18:48:33.543659+00:00 | wall=4090.00s | rows=55345 | val=PASS (0 dropped) | atk(decl/real)=0.30/0.28 | m(decl/real)=4/2.65 | beta=(3.0,2.0) | intensity(real)=0.611
+seed=19 | start=2026-11-06T18:39:56.947670+00:00 | end=2026-11-06T19:09:14.777641+00:00 | wall=1757.83s | rows=37345 | val=PASS (0 dropped) | atk(decl/real)=0.25/0.24 | m(decl/real)=4/2.71 | beta=(1.5,3.0) | intensity(real)=0.336
+seed=24 | start=2026-11-06T18:48:33.545656+00:00 | end=2026-11-06T19:37:40.465707+00:00 | wall=2946.88s | rows=38622 | val=PASS (0 dropped) | atk(decl/real)=0.15/0.15 | m(decl/real)=3/2.42 | beta=(1.5,4.0) | intensity(real)=0.279
+seed=15 | start=2026-11-06T19:37:40.466790+00:00 | end=2026-11-06T19:50:51.048330+00:00 | wall=790.54s | rows=21091 | val=PASS (0 dropped) | atk(decl/real)=0.10/0.09 | m(decl/real)=3/2.38 | beta=(1.5,3.0) | intensity(real)=0.376
+seed=29 | start=2026-11-06T19:09:14.780651+00:00 | end=2026-11-06T20:09:37.098764+00:00 | wall=3622.20s | rows=43580 | val=PASS (0 dropped) | atk(decl/real)=0.10/0.09 | m(decl/real)=3/2.33 | beta=(1.5,3.0) | intensity(real)=0.330
+seed=20 | start=2026-11-06T19:50:51.048330+00:00 | end=2026-11-06T20:15:52.284689+00:00 | wall=1501.18s | rows=32888 | val=PASS (0 dropped) | atk(decl/real)=0.15/0.14 | m(decl/real)=4/2.73 | beta=(1.5,4.0) | intensity(real)=0.239
+seed=25 | start=2026-11-06T20:09:37.099764+00:00 | end=2026-11-06T20:50:14.190605+00:00 | wall=2437.04s | rows=40164 | val=PASS (0 dropped) | atk(decl/real)=0.15/0.15 | m(decl/real)=5/2.80 | beta=(1.5,3.0) | intensity(real)=0.349
+seed=16 | start=2026-11-06T20:50:14.191605+00:00 | end=2026-11-06T21:08:11.950065+00:00 | wall=1077.74s | rows=30180 | val=PASS (0 dropped) | atk(decl/real)=0.30/0.28 | m(decl/real)=5/3.02 | beta=(1.5,3.0) | intensity(real)=0.326
+seed=30 | start=2026-11-06T20:15:52.284689+00:00 | end=2026-11-07T04:39:59.709377+00:00 | wall=30250.64s | rows=54327 | val=PASS (0 dropped) | atk(decl/real)=0.25/0.23 | m(decl/real)=4/2.69 | beta=(1.5,3.0) | intensity(real)=0.330
+seed=21 | start=2026-11-06T21:08:11.951064+00:00 | end=2026-11-07T04:56:12.612545+00:00 | wall=28083.92s | rows=33261 | val=PASS (0 dropped) | atk(decl/real)=0.20/0.19 | m(decl/real)=3/2.42 | beta=(1.5,4.0) | intensity(real)=0.283
+seed=26 | start=2026-11-07T04:39:59.710369+00:00 | end=2026-11-07T05:12:55.489790+00:00 | wall=1975.78s | rows=43208 | val=FAIL | atk(decl/real)=0.20/0.18 | m(decl/real)=5/2.88 | beta=(1.5,4.0) | intensity(real)=0.252
+seed=31 | start=2026-11-07T04:56:12.613545+00:00 | end=2026-11-07T05:34:03.706678+00:00 | wall=2271.09s | rows=45402 | val=PASS (0 dropped) | atk(decl/real)=0.10/0.09 | m(decl/real)=5/3.00 | beta=(3.0,2.0) | intensity(real)=0.655

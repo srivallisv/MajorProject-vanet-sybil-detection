@@ -1,0 +1,80 @@
+=======================================================
+             DATASET AUDIT REPORT
+=======================================================
+
+Source Dataset: vanet_dataset\dataset\vanet_N100_run0.csv
+Dataset SHA-256: 65194CB0569C22E8D62DD5A7F8F003C23EFC17A8726658837148CE399137E88F
+
+Total Rows: 20925
+Unique Runs: 1
+Densities: [100]
+
+--- 1. Class Ratios (Row, Pseudonym, Vehicle Level) ---
+Density N=100:
+  Row-level Sybil share:       44.42% (9294/20925)
+  Pseudonym-level Sybil share: 31.98% (173/541)
+  Vehicle-level Sybil share:   18.67% (56/300)
+
+--- 2. Class-Conditional Feature Means ---
+                       Genuine        Sybil  Difference
+speed                 6.717892     6.470711   -0.247181
+acceleration          0.041570    -0.039833   -0.081403
+dist_to_rsu         215.157498   235.503423   20.345925
+rssi                -82.974851   -83.739879   -0.765028
+pdr                   0.769255     0.764493   -0.004761
+e2e_delay             0.002617     0.002825    0.000209
+beacon_interval       0.100002     0.099998   -0.000004
+beacon_cv             0.018221     0.089324    0.071103
+neighbor_count       21.852033    22.404024    0.551991
+vdf_difficulty_T   1556.190697  1546.477190   -9.713508
+vdf_solve_time        1.065231     1.250595    0.185364
+vdf_expected_time     0.937714     0.931886   -0.005828
+vdf_age              11.577230    17.641458    6.064228
+vdf_score             0.128109     0.257834    0.129725
+spatial_score         0.101354     0.146285    0.044931
+temporal_score        0.130024     0.547314    0.417290
+history_score         0.101764     0.545037    0.443274
+w_vdf                 0.027186     0.025465   -0.001721
+w_spatial             0.084987     0.077913   -0.007074
+w_temporal            0.213858     0.204952   -0.008906
+w_history             0.673969     0.691670    0.017701
+suspicion_score       0.112181     0.534929    0.422748
+t_ss                  0.350000     0.350000    0.000000
+
+--- 3. Univariate ROC-AUC per Feature ---
+  speed               : AUC = 0.5075 (Effective: 0.5075)
+  acceleration        : AUC = 0.4807 (Effective: 0.5193)
+  dist_to_rsu         : AUC = 0.5622 (Effective: 0.5622)
+  rssi                : AUC = 0.4787 (Effective: 0.5213)
+  pdr                 : AUC = 0.4839 (Effective: 0.5161)
+  e2e_delay           : AUC = 0.8356 (Effective: 0.8356)
+  beacon_interval     : AUC = 0.4863 (Effective: 0.5137)
+  beacon_cv           : AUC = 0.8016 (Effective: 0.8016)
+  neighbor_count      : AUC = 0.5169 (Effective: 0.5169)
+  vdf_difficulty_T    : AUC = 0.4848 (Effective: 0.5152)
+  vdf_solve_time      : AUC = 0.4828 (Effective: 0.5172)
+  vdf_expected_time   : AUC = 0.4848 (Effective: 0.5152)
+  vdf_age             : AUC = 0.5175 (Effective: 0.5175)
+  vdf_score           : AUC = 0.6044 (Effective: 0.6044)
+  spatial_score       : AUC = 0.5382 (Effective: 0.5382)
+  temporal_score      : AUC = 0.7934 (Effective: 0.7934)
+  history_score       : AUC = 0.7546 (Effective: 0.7546)
+  w_vdf               : AUC = 0.4844 (Effective: 0.5156)
+  w_spatial           : AUC = 0.4930 (Effective: 0.5070)
+  w_temporal          : AUC = 0.4891 (Effective: 0.5109)
+  w_history           : AUC = 0.5190 (Effective: 0.5190)
+  suspicion_score     : AUC = 0.7826 (Effective: 0.7826)
+
+--- 4. Layer-1 Flag Rate per Attack Profile ---
+  FullAttacker             : 85.98% flagged (1656/1926)
+  Genuine                  : 10.07% flagged (1171/11631)
+  IrregularBeacon          : 77.03% flagged (1130/1467)
+  MultiPseudonym           : 36.95% flagged (1183/3202)
+  PositionJumper           : 66.24% flagged (1128/1703)
+  VDFShortcutter           : 3.51% flagged (35/996)
+
+--- 5. Weight Saturation & Threshold Clipping ---
+  Weight Saturation (> 0.99):   16.26% of rows
+  t_ss at Lower Clip (0.35):   100.00% of rows
+  t_ss at Upper Clip (0.75):   0.00% of rows
+=======================================================

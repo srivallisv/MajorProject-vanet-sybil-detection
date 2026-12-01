@@ -1,0 +1,10 @@
+# Paper baseline ("Existing Methodology") read from the Springer paper figures: Fig. 2 (per-density) and Fig. 3 (routing).
+# Per-density values are digitised from the plotted markers (pixel centroids, about +/-0.5 percentage points). They are NOT published numbers.
+# Exact published numbers are in Table 1 (means). FPR panel in the paper shows 6 points (taken here as densities 50..300); all other panels have 7 points (50..350).
+metric,density_50,density_100,density_150,density_200,density_250,density_300,density_350
+Accuracy_pct,82.5,79.2,75.8,73.2,71.3,72.0,72.9
+Precision_pct,54.7,50.9,47.6,44.1,42.5,43.3,44.4
+FPR_pct,15.1,17.2,20.2,22.8,24.6,25.4,
+FNR_pct,35.6,59.7,28.7,51.9,28.8,35.1,39.1
+F1_pct,61.7,58.6,56.4,52.3,51.9,53.9,55.7
+Recall_pct,48.3,39.7,67.6,54.8,71.6,64.8,60.8

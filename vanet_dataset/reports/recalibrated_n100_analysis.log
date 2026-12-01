@@ -1,0 +1,67 @@
+================================================================================
+EMPIRICAL ANALYSIS OF RECALIBRATED N=100 REFERENCE RUN
+Dataset: vanet_dataset/runs/vanet_N100_run0_recalibrated.csv
+Total Rows: 17,700
+================================================================================
+
+Class Split:
+  Genuine rows : 9,821 (55.49%)
+  Sybil rows   : 7,879 (44.51%)
+
+--------------------------------------------------------------------------------
+1. GENUINE ROWS BY PDR BIN & BEACON CV NORMALISATION
+--------------------------------------------------------------------------------
+PDR Bin         |  Row Count |  Share (%) |    Median CV |      Mean CV
+-----------------------------------------------------------------
+[0.0, 0.2)      |         74 |      0.75% |     0.000048 |     0.016051
+[0.2, 0.4)      |        416 |      4.24% |     0.000043 |     0.013168
+[0.4, 0.6)      |      1,235 |     12.58% |     0.000048 |     0.017423
+[0.6, 0.8)      |      2,704 |     27.53% |     0.000053 |     0.019200
+[0.8, 1.0]      |      4,770 |     48.57% |     0.000057 |     0.015486
+Total Genuine Rows in Bins: 9,199
+
+--------------------------------------------------------------------------------
+2. HEAVY TEMPORAL TAIL BREAKDOWN (Genuine Rows with temporal_score > 0.5)
+--------------------------------------------------------------------------------
+Genuine rows with temporal_score > 0.5: 1,145 (11.66% of genuine rows)
+  - Stopped at signal (speed < 0.1 m/s)         :    348 (30.39%)
+  - Within 3s after rotation (age <= 3.0 s)     :    144 (12.58%)
+  - Combined: Stopped OR Rotated within 3s      :    447 (39.04%)
+  - Low-neighbor/channel boundary edge cases    :    698 (60.96%)
+
+--------------------------------------------------------------------------------
+3. GENUINE FALSE-FLAG ANALYSIS & HISTORY FEEDBACK
+--------------------------------------------------------------------------------
+Total Genuine False Flags (l1_flag == 1): 837 (8.52% FPR)
+  - First flag of pseudonym (cum_flags == 1)   :     44 ( 5.26%)
+  - Repeat flag via history feedback (cum > 1) :    793 (94.74%)
+
+--------------------------------------------------------------------------------
+4. PHYSICAL VEHICLE COUNT, OBSERVATION DURATION & PATH LENGTH
+--------------------------------------------------------------------------------
+Total Unique Physical Vehicles (gt_is_ghost == 0): 268
+Observation Duration (s) : Mean = 60.41, Median = 55.50, Range = [0.0, 212.0]
+True Path Length (m)     : Mean = 396.66, Median = 395.54, Range = [0.00, 1356.68]
+Average Speed (m/s)      : Mean = 6.78 (24.4 km/h), Median = 6.62
+
+--------------------------------------------------------------------------------
+5. GT_CPU_FACTOR DISTRIBUTION & HISTOGRAM
+--------------------------------------------------------------------------------
+Count: 17,700
+Mean : 1.1158, Std: 0.2339
+Min  : 0.7179, Max: 1.9115
+Percentiles:
+  p 1: 0.7961
+  p 5: 0.8335
+  p25: 0.9597
+  p50: 1.0594
+  p75: 1.1926
+  p95: 1.6526
+  p99: 1.8671
+
+Histogram Across Tiers:
+  [0.6, 0.8)  :     361 ( 2.04%)
+  [0.8, 1.0)  :   5,181 (29.27%)
+  [1.0, 1.2)  :   8,142 (46.00%)
+  [1.2, 1.5)  :   2,425 (13.70%)
+  [1.5, 2.0]  :   1,591 ( 8.99%)

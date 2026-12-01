@@ -1,0 +1,10 @@
+# Baseline router values. PDR and BAR are the exact numbers printed on the bars. The delay box was measured from the clearer delay image (0.000 at one gridline, 0.008 at another; about +/-0.0001 s). Table 1 mean delay = 0.0033 s (exact).
+metric,value,source
+PDR_pct,57.80,printed on bar
+BAR_pct,97.05,printed on bar
+E2E_delay_mean_s,0.0033,Table 1
+E2E_delay_whisker_low_s,0.0001,box plot image (measured)
+E2E_delay_q1_s,0.0014,box plot image (measured)
+E2E_delay_median_s,0.0035,box plot image (measured)
+E2E_delay_q3_s,0.0066,box plot image (measured)
+E2E_delay_whisker_high_s,0.0091,box plot image (measured)

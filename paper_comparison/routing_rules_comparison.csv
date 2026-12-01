@@ -1,0 +1,5 @@
+Router,Termination Rule,Delivery Success Rate (%),Successful Journeys,Average Hops,Average Delay (s),Average Delay (ms),Average Reward,Blacklist Avoidance Rate (%),Total Hops,Blacklisted Hops,Hop Count Distribution
+Greedy Router,Rule A (Strict Destination Delivery),99.8,499/500,2.38,0.006397,6.397,0.7086,96.3,1190,44,2h:364; 3h:100; 4h:25; 5h:7; 6h:3; 9h:1
+DQN Agent,Rule A (Strict Destination Delivery),98.8,494/500,2.428,0.006516,6.516,0.7164,97.45,1214,31,1h:1; 2h:345; 3h:113; 4h:28; 5h:10; 6h:2; 10h:1
+Greedy Router,Rule B (Range Termination <= 300m),99.8,499/500,1.382,0.003701,3.701,0.8366,96.67,691,23,1h:364; 2h:100; 3h:24; 4h:8; 5h:3; 8h:1
+DQN Agent,Rule B (Range Termination <= 300m),98.8,494/500,1.44,0.003847,3.847,0.8428,98.61,720,10,1h:345; 2h:113; 3h:27; 4h:12; 5h:1; 6h:1; 9h:1

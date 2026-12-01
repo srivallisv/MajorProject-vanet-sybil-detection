@@ -1,0 +1,48 @@
+[
+  {
+    "density": 250,
+    "sim_time": "120s",
+    "wall_s": 667.6698071999708,
+    "events": 146811384,
+    "ev_per_s": 219886.2108437819,
+    "peak_rss_mb": 47.0546875,
+    "bat_start": "2",
+    "bat_end": "2",
+    "plan": "Power Scheme GUID: 295b8439-d5ec-4f09-827b-9b7bd56baeed  (High performance)",
+    "start_utc": "2026-11-06T10:14:38.777927+00:00",
+    "end_utc": "2026-11-06T10:25:46.447772+00:00",
+    "intervals": [],
+    "stdout_tail": "00032   t=46.716545288187   Elapsed: 70.0044s (1m 10s)  38% completed  (38% total)\n     Speed:     ev/sec=234205   simsec/sec=0.222833   ev/simsec=1.05104e+06\n     Messages:  created: 9017016   present: 4379   in FES: 735\n** Event #16419072   t=48.793073223055   Elapsed: 80.0052s (1m 20s)  40% completed  (40% total)\n     Speed:     ev/sec=251885   simsec/sec=0.207637   ev/simsec=1.2131e+06\n     Messages:  created: 10665919   present: 4608   in FES: 806\n** Event #146811384   t=120   Elapsed: -1181.2s (-19m -42s)  100% completed  (100% total)\n     Speed:     ev/sec=42980.5   simsec/sec=0.0234715   ev/simsec=1.83117e+06\n     Messages:  created: 95510673   present: 5201   in FES: 1086\n\n<!> Simulation time limit reached -- at t=120s, event #146811384\n\nCalling finish() at end of Run #0...\n\nEnd.\n"
+  },
+  {
+    "density": 300,
+    "sim_time": "120s",
+    "wall_s": 778.1250368999317,
+    "events": 188449881,
+    "ev_per_s": 242184.5745393166,
+    "peak_rss_mb": 52.109375,
+    "bat_start": "2",
+    "bat_end": "2",
+    "plan": "Power Scheme GUID: 295b8439-d5ec-4f09-827b-9b7bd56baeed  (High performance)",
+    "start_utc": "2026-11-06T10:25:47.341301+00:00",
+    "end_utc": "2026-11-06T10:38:45.466904+00:00",
+    "intervals": [
+      [
+        48,
+        15275264,
+        80.5961
+      ],
+      [
+        120,
+        188449792,
+        771.752
+      ],
+      [
+        120,
+        188449881,
+        771.762
+      ]
+    ],
+    "stdout_tail": "1032\n** Event #185829120   t=119.000002671599   Elapsed: 761.612s (12m 41s)  99% completed  (99% total)\n     Speed:     ev/sec=262032   simsec/sec=0.0997322   ev/simsec=2.62736e+06\n     Messages:  created: 120375507   present: 5988   in FES: 1116\n** Event #188449792   t=120   Elapsed: 771.752s (12m 51s)  100% completed  (100% total)\n     Speed:     ev/sec=258430   simsec/sec=0.0986118   ev/simsec=2.62068e+06\n     Messages:  created: 122073744   present: 5790   in FES: 916\n** Event #188449881   t=120   Elapsed: 771.762s (12m 51s)  100% completed  (100% total)\n     Speed:     ev/sec=8761.45   simsec/sec=0   ev/simsec=0\n     Messages:  created: 122073744   present: 5790   in FES: 851\n\n<!> Simulation time limit reached -- at t=120s, event #188449881\n\nCalling finish() at end of Run #0...\n\nEnd.\n"
+  }
+]

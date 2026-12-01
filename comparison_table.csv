@@ -1,0 +1,11 @@
+Category,Metric,Paper Existing Methodology,Our Baseline (Layer-1 / Greedy Router),Our Proposed (CNN-LSTM / DQN Agent),Evaluation Scope & Notes
+Detection,Accuracy (%),77.70,74.58,86.09,"Balanced test split (180 vehicles, 12,602 windows)"
+Detection,Precision (%),48.80,95.34,86.97,Balanced test split
+Detection,Recall (%),60.30,54.93,86.88,Balanced test split
+Detection,F1-Score (%),58.60,69.70,86.93,Balanced test split
+Detection,"False Positive Rate (FPR, %)",20.50,3.05,14.81,FP / (FP + TN) on test split
+Detection,"False Negative Rate (FNR, %)",39.10,45.07,13.12,FN / (FN + TP) on test split
+Routing,Delivery Success Rate (%) [PDR],57.80,99.80,98.80,Evaluated on 500 held-out journeys
+Routing,Blacklist Avoidance Rate (%) [BAR],97.05,96.30,98.61,1.0 - (blacklisted_hops / total_hops)
+Routing,Average End-to-End Delay (s),0.0033,0.006397,0.003847,Mean journey transmission delay
+Routing,Average Hop Count,N/A,2.38,1.44,DQN terminates when neighbor is within range of destination
