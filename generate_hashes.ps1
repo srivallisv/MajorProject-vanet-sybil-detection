@@ -1,0 +1,35 @@
+$files = @(
+    'balanced_dataset_80k\vanet_dataset_80k.csv',
+    'balanced_dataset_80k\vanet_dataset_80k_sidecar.csv',
+    'balanced_dataset_80k\seed_summary.csv',
+    'cnn_lstm_model.keras',
+    'dqn_routing_model.keras',
+    'scaler.joblib',
+    'test_predictions.csv',
+    'unseen_predictions.csv',
+    'unseen_holdout_seed_counts.csv',
+    'blacklist_table.csv',
+    'trust_scores.csv',
+    'dqn_routing_eval.csv',
+    'dqn_training_history.csv',
+    'test_vehicles_full_rows_predictions.csv',
+    'RESULTS_FINAL.md',
+    'training_results.md',
+    'dqn_routing_results.md',
+    'unseen_holdout_results.md',
+    'test_vehicles_full_rows_results.md',
+    'deviations.md',
+    'train_cnn_lstm.py',
+    'vanet_routing_env.py',
+    'train_dqn_routing.py',
+    'run_final_evaluations.py',
+    'run_unseen_natural_holdout.py',
+    'test_vehicles_full_rows_eval.py',
+    'test_pipeline_end_to_end.py',
+    'vanet_dataset\scripts\build_balanced_dataset.py',
+    'vanet_dataset\scripts\verify_selection.py',
+    'vanet_dataset\config\seed_registry.csv'
+)
+Get-FileHash -Algorithm SHA256 $files | Format-Table -AutoSize | Out-File -FilePath 'hashes_sha256.txt' -Encoding utf8
+Get-Content 'hashes_sha256.txt'
+
