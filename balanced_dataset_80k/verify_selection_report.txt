@@ -1,0 +1,42 @@
+[PASS] canonical and sidecar rows align one-to-one
+[PASS] canonical has exactly the 27 project columns (27)
+[PASS] no gt_* column in the canonical file
+[PASS] no duplicate (seed, pseudonym, timestamp)
+[PASS] seed 0: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 1: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 2: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 3: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 4: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 5: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 6: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 7: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 8: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 9: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 10: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 11: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 12: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 13: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 14: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 15: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 16: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 17: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 18: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 19: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 20: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 21: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 22: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 23: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 24: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 25: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 26: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 27: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 28: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 29: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 30: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] seed 31: 2500 rows (1250 Genuine / 1250 Sybil), missing in source 0, differing values 0
+[PASS] 95.2% of rows have a predecessor at t-1 of the same pseudonym (need >= 90%)
+[PASS] 79.3% of rows have a full 7-second contiguous history (need >= 70%)
+[PASS] total rows 80000 = 2500 x 32 seeds; Genuine 40000, Sybil 40000
+[PASS] empty T_a values preserved as empty (16097 rows), none filled
+
+OVERALL: ALL CHECKS PASSED
